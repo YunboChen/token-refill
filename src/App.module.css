@@ -1595,8 +1595,21 @@
   padding: 2px 14px;
 }
 
+/* 行间发丝线用伪元素画成一条直线。行本身有圆角（悬浮底色需要），
+   直接给行加 border-top 会让线沿圆角拐弯，在两端冒出圆弧。 */
 .listCard > * + * {
-  border-top: 1px solid var(--border);
+  position: relative;
+}
+
+.listCard > * + *::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  height: 1px;
+  background: var(--border);
+  pointer-events: none;
 }
 
 
