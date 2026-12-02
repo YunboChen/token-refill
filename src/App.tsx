@@ -108,24 +108,31 @@ export default function App() {
     void openExternal(updateAvailable.url);
   }
 
-  const renderNavItem = (panel: PanelDef) => (
-    <button
-      key={panel.key}
-      type="button"
-      role="tab"
-      id={`tab-${panel.key}`}
-      aria-selected={active === panel.key}
-      aria-controls={`panel-${panel.key}`}
-      className={styles.navItem}
-      data-active={active === panel.key || undefined}
-      onClick={() => setActive(panel.key)}
-    >
-      <span className={styles.navLabel}>
-        <panel.Icon size={17} className={styles.navIcon} aria-hidden />
-        <span className={styles.navText}>{panel.label}</span>
-      </span>
-    </button>
-  );
+  const renderNavItem = (panel: PanelDef) => {
+    const isActive = active === panel.key;
+    return (
+      <button
+        key={panel.key}
+        type="button"
+        role="tab"
+        id={`tab-${panel.key}`}
+        aria-selected={isActive}
+        aria-controls={`panel-${panel.key}`}
+        className={styles.navItem}
+        data-active={isActive || undefined}
+        onClick={() => setActive(panel.key)}
+      >
+        <span className={styles.navLabel}>
+          <panel.Icon
+            size={17}
+            className={styles.navIcon}
+            aria-hidden
+          />
+          <span className={styles.navText}>{panel.label}</span>
+        </span>
+      </button>
+    );
+  };
 
   // 标题栏形态按平台区分：macOS 用 Overlay 原生标题栏（红绿灯浮在内容上），
   // Windows 关闭系统装饰，由 TitleBar 自绘。取不到平台时保持 macOS 布局。

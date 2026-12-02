@@ -357,7 +357,7 @@ export default function SettingsPanel() {
                   : '检查最新正式版本；下载与安装都需要你确认后才会开始。';
 
   return (
-    <section>
+    <section className={styles.settingsSection}>
       <h2 id="settings-general" className={styles.groupTitle}>通用</h2>
       <section
         className={`${styles.card} ${styles.listCard}`}

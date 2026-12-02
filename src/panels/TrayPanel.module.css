@@ -322,6 +322,7 @@
   border: 1px solid var(--border);
   border-radius: 11px;
   background: var(--surface);
+  box-shadow: var(--shadow-card);
 }
 
 .accountHead {
@@ -418,7 +419,7 @@
   height: 6px;
   overflow: hidden;
   border-radius: var(--radius-pill);
-  background: var(--border);
+  background: var(--track-bg);
 }
 
 .barFill {
@@ -426,6 +427,7 @@
   height: 100%;
   border-radius: inherit;
   background: var(--accent-strong);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.22);
 }
 
 .percent {
