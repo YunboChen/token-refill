@@ -8,31 +8,51 @@
     'Microsoft YaHei',
     sans-serif;
   color: var(--text);
-  background: var(--background);
+  background: var(--shell-bg);
   color-scheme: light;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
-  /* 主色取自 logo 蓝色渐变：浅 #a9d6fa · 亮 #2186ee · 深 #0a4fb4。
-     圆角规则：卡片 14px / 控件 9px / 标签与开关全圆，全应用统一。
-     层级规则：画布最暗，面板次之；卡片只用 1px 发丝线分层，不用投影。 */
+  /* Linear / Raycast / 现代 macOS 原生风格：
+     外层壳体（--shell-bg）略深，右侧主画布（--background）圆角微浮，
+     卡片（--surface）与子指标块（--sunken）靠半透明发丝线与轻投影分层。 */
   --radius-card: 14px;
   --radius-control: 9px;
   --radius-pill: 999px;
   --font-mono: ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Consolas, monospace;
-  --background: #f5f6f8;
+  --shell-bg: #eceff4;
+  --background: #f8f9fb;
+  --header-bg: rgb(248 249 251 / 0.82);
   --surface: #ffffff;
-  --sunken: #eceff3;
+  --sunken: #f1f3f7;
   --hover: rgb(15 23 42 / 0.04);
-  --text: #14181f;
-  --muted: #5a6472;
-  --border: #e3e7ed;
-  --border-strong: #cbd3dd;
-  --accent: #0b63ce;
-  --accent-strong: #0f66d6;
-  --accent-strong-hover: #0a57b8;
+  --text: #131720;
+  --muted: #5d6776;
+  --border: rgb(15 23 42 / 0.08);
+  --border-strong: rgb(15 23 42 / 0.16);
+  --track-bg: rgb(15 23 42 / 0.08);
+  --shadow-canvas:
+    0 1px 4px rgb(15 23 42 / 0.05),
+    0 0 0 1px rgb(15 23 42 / 0.05);
+  --shadow-card:
+    0 1px 2px rgb(15 23 42 / 0.035),
+    0 1px 1px rgb(15 23 42 / 0.02);
+  --shadow-card-hover:
+    0 6px 16px rgb(15 23 42 / 0.06),
+    0 1px 3px rgb(15 23 42 / 0.04);
+  --shadow-control: 0 1px 2px rgb(15 23 42 / 0.05);
+  --shadow-thumb: 0 1px 2px rgb(15 20 28 / 0.16);
+  --shadow-dialog:
+    0 20px 50px rgb(15 23 42 / 0.18),
+    0 4px 12px rgb(15 23 42 / 0.08);
+  --shadow-toast:
+    0 8px 24px rgb(15 23 42 / 0.12),
+    0 2px 6px rgb(15 23 42 / 0.06);
+  --accent: #1d5fd6;
+  --accent-strong: #2563eb;
+  --accent-strong-hover: #1d4ed8;
   --accent-text: #f7faff;
-  --accent-soft: #e7eefb;
+  --accent-soft: rgb(37 99 235 / 0.1);
   --ok: #167a4a;
   --ok-soft: #e6f4ec;
   /* 低额度是「注意」而非「失败」：用琥珀色标记，红色留给查询失败。 */
@@ -40,8 +60,8 @@
   --warning-soft: #fdf1db;
   --danger: #b4233b;
   --danger-soft: #fbeaed;
-  --focus: #0b63ce;
-  --accent-ring: rgb(11 99 206 / 0.14);
+  --focus: #2563eb;
+  --accent-ring: rgb(37 99 235 / 0.14);
   --wordmark-filter: none;
   /* 悬浮球跟随应用外观：浅色下用白底深字，深色下保留原来的深色球体。
      额度颜色直接引用语义色，与主窗口、菜单栏面板共用同一套层级。 */
@@ -66,27 +86,49 @@
    system（或尚未写入时）由下方的媒体查询跟随系统。 */
 :root[data-theme='dark'] {
   color-scheme: dark;
-  --background: #0a0d11;
-  --surface: #12171d;
-  --sunken: #0c1015;
+  --shell-bg: #080a0e;
+  --background: #0e1117;
+  --header-bg: rgb(14 17 23 / 0.78);
+  --surface: #151a22;
+  --sunken: #10141b;
   --hover: rgb(255 255 255 / 0.045);
-  --text: #e7ecf3;
-  --muted: #8d98a7;
-  --border: #1e252e;
-  --border-strong: #2b3440;
-  --accent: #79b8ff;
-  --accent-strong: #3f8ff5;
-  --accent-strong-hover: #58a0ff;
-  --accent-text: #06121f;
-  --accent-soft: #18293f;
+  --text: #e8ecf4;
+  --muted: #8b95a5;
+  --border: rgb(255 255 255 / 0.075);
+  --border-strong: rgb(255 255 255 / 0.15);
+  --track-bg: rgb(255 255 255 / 0.08);
+  --shadow-canvas:
+    0 10px 36px rgb(0 0 0 / 0.45),
+    inset 0 1px 0 rgb(255 255 255 / 0.05);
+  --shadow-card:
+    inset 0 1px 0 rgb(255 255 255 / 0.045),
+    0 1px 3px rgb(0 0 0 / 0.24);
+  --shadow-card-hover:
+    inset 0 1px 0 rgb(255 255 255 / 0.075),
+    0 8px 20px rgb(0 0 0 / 0.36);
+  --shadow-control:
+    inset 0 1px 0 rgb(255 255 255 / 0.04),
+    0 1px 2px rgb(0 0 0 / 0.25);
+  --shadow-thumb: 0 1px 3px rgb(0 0 0 / 0.35);
+  --shadow-dialog:
+    inset 0 1px 0 rgb(255 255 255 / 0.06),
+    0 24px 64px rgb(0 0 0 / 0.55);
+  --shadow-toast:
+    inset 0 1px 0 rgb(255 255 255 / 0.06),
+    0 10px 28px rgb(0 0 0 / 0.45);
+  --accent: #7aa2ff;
+  --accent-strong: #4c8dff;
+  --accent-strong-hover: #639dff;
+  --accent-text: #061121;
+  --accent-soft: rgb(76 141 255 / 0.14);
   --ok: #4fbf82;
   --ok-soft: #13281d;
   --warning: #f0b429;
   --warning-soft: #332912;
   --danger: #ff8b9c;
   --danger-soft: #341c23;
-  --focus: #79b8ff;
-  --accent-ring: rgb(121 184 255 / 0.18);
+  --focus: #7aa2ff;
+  --accent-ring: rgb(122 162 255 / 0.18);
   --wordmark-filter: brightness(1.12) saturate(1.02);
   --ball-fill-start: #1c2a3c;
   --ball-fill-end: #0c121b;
@@ -102,27 +144,49 @@
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme='light']) {
     color-scheme: dark;
-    --background: #0a0d11;
-    --surface: #12171d;
-    --sunken: #0c1015;
+    --shell-bg: #080a0e;
+    --background: #0e1117;
+    --header-bg: rgb(14 17 23 / 0.78);
+    --surface: #151a22;
+    --sunken: #10141b;
     --hover: rgb(255 255 255 / 0.045);
-    --text: #e7ecf3;
-    --muted: #8d98a7;
-    --border: #1e252e;
-    --border-strong: #2b3440;
-    --accent: #79b8ff;
-    --accent-strong: #3f8ff5;
-    --accent-strong-hover: #58a0ff;
-    --accent-text: #06121f;
-    --accent-soft: #18293f;
+    --text: #e8ecf4;
+    --muted: #8b95a5;
+    --border: rgb(255 255 255 / 0.075);
+    --border-strong: rgb(255 255 255 / 0.15);
+    --track-bg: rgb(255 255 255 / 0.08);
+    --shadow-canvas:
+      0 10px 36px rgb(0 0 0 / 0.45),
+      inset 0 1px 0 rgb(255 255 255 / 0.05);
+    --shadow-card:
+      inset 0 1px 0 rgb(255 255 255 / 0.045),
+      0 1px 3px rgb(0 0 0 / 0.24);
+    --shadow-card-hover:
+      inset 0 1px 0 rgb(255 255 255 / 0.075),
+      0 8px 20px rgb(0 0 0 / 0.36);
+    --shadow-control:
+      inset 0 1px 0 rgb(255 255 255 / 0.04),
+      0 1px 2px rgb(0 0 0 / 0.25);
+    --shadow-thumb: 0 1px 3px rgb(0 0 0 / 0.35);
+    --shadow-dialog:
+      inset 0 1px 0 rgb(255 255 255 / 0.06),
+      0 24px 64px rgb(0 0 0 / 0.55);
+    --shadow-toast:
+      inset 0 1px 0 rgb(255 255 255 / 0.06),
+      0 10px 28px rgb(0 0 0 / 0.45);
+    --accent: #7aa2ff;
+    --accent-strong: #4c8dff;
+    --accent-strong-hover: #639dff;
+    --accent-text: #061121;
+    --accent-soft: rgb(76 141 255 / 0.14);
     --ok: #4fbf82;
     --ok-soft: #13281d;
     --warning: #f0b429;
     --warning-soft: #332912;
     --danger: #ff8b9c;
     --danger-soft: #341c23;
-    --focus: #79b8ff;
-    --accent-ring: rgb(121 184 255 / 0.18);
+    --focus: #7aa2ff;
+    --accent-ring: rgb(122 162 255 / 0.18);
     --wordmark-filter: brightness(1.12) saturate(1.02);
     --ball-fill-start: #1c2a3c;
     --ball-fill-end: #0c121b;
@@ -153,7 +217,7 @@ body {
 body {
   min-width: 320px;
   margin: 0;
-  background: var(--background);
+  background: var(--shell-bg);
 }
 
 button {

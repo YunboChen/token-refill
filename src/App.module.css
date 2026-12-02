@@ -5,7 +5,7 @@
   flex-direction: column;
   height: 100dvh;
   overflow: hidden;
-  background: var(--background);
+  background: var(--shell-bg);
   box-sizing: border-box;
 }
 
@@ -19,6 +19,7 @@
   display: flex;
   flex: 1;
   min-height: 0;
+  padding: 8px 8px 8px 0;
   overflow: hidden;
 }
 
@@ -26,42 +27,39 @@
   display: flex;
   flex-shrink: 0;
   flex-direction: column;
-  width: 212px;
-  padding: 0 14px 14px;
-  border-right: 1px solid var(--border);
-  background: var(--surface);
+  width: 204px;
+  padding: 0 12px 6px;
+  background: transparent;
 }
 
 /* macOS 原生 Overlay 标题栏：只留红绿灯所需高度，字标尽量上提；
    整段作为窗口拖拽区。Windows 由 TitleBar 承担这一行，故该元素不渲染。 */
 .titlebarSafeArea {
   flex-shrink: 0;
-  height: 44px;
+  height: 36px;
 }
 
 /* 字标独立成行，位于红绿灯条下方；整组图标 + 文字使用同一张 lockup 图。 */
-/* 偏移 2px 让图中图标中心正对导航图标中心；
-   图中图标中心在 8.33% 处、文字起于 19.58% 处，导航侧据此配 6px + 18px + 9px。 */
 .wordmark {
   display: block;
   width: calc(100% - 4px);
-  max-width: 136px;
+  max-width: 132px;
   height: auto;
-  margin: 2px 0 20px 4px;
+  margin: 2px 0 20px 6px;
   /* 深色下字标偏蓝、对比不足，整体提亮一档；滤镜值随主题变量切换 */
   filter: var(--wordmark-filter);
 }
 
 /* Windows 没有红绿灯安全区，字标与自绘标题栏之间留出一档呼吸 */
 .app[data-platform='windows'] .wordmark {
-  margin-top: 14px;
+  margin-top: 10px;
 }
 
-/* 侧边导航：每项 34px，选中项用一整块轻底色，不再让滑块跨越分组。 */
+/* 侧边导航：每项 34px，选中项用微浮起卡片 + 左侧主色指示条，融入外层壳体。 */
 .nav {
   position: relative;
   display: grid;
-  gap: 2px;
+  gap: 3px;
 }
 
 .navItem {
@@ -74,25 +72,27 @@
   cursor: pointer;
 }
 
-/* 左内边距 8px：图标与字标图标的左缘对齐成一条竖线 */
+/* 左内边距 10px：给左侧指示条留出克制呼吸 */
 .navLabel {
   position: relative;
   z-index: 1;
   display: flex;
   align-items: center;
   gap: 10px;
-  padding: 7px 10px 7px 8px;
+  padding: 7px 10px;
   border-radius: var(--radius-control);
   color: var(--muted);
   font-size: 13.5px;
   font-weight: 500;
   text-align: left;
   white-space: nowrap;
-  transition: color 150ms ease-out, background-color 150ms ease-out;
+  transition: color 150ms ease-out, background-color 150ms ease-out,
+    box-shadow 150ms ease-out;
 }
 
 .navIcon {
   flex-shrink: 0;
+  transition: color 150ms ease-out;
 }
 
 .navText {
@@ -189,16 +189,19 @@
   min-width: 0;
   min-height: 0;
   overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--background);
+  box-shadow: var(--shadow-canvas);
 }
 
-/* 固定页面头：标题与提示语留在条带内，不随下方内容滚动。
-   高度由内容决定，各分区结构一致所以条带高度不变。
-   底色与画布相同，只用一条发丝线收口，不再压一层渐变。 */
+/* 固定页面头：去掉通栏横线，让标题自然浮在画布上方，不随下方内容滚动。 */
 .pageHeader {
   flex-shrink: 0;
-  padding: 22px 28px 18px;
-  border-bottom: 1px solid var(--border);
-  background: var(--background);
+  padding: 20px 28px 12px;
+  background: var(--header-bg);
+  backdrop-filter: blur(16px) saturate(1.2);
+  -webkit-backdrop-filter: blur(16px) saturate(1.2);
 }
 
 /* 页头是整宽工具栏，标题贴住内容区左缘；
@@ -250,10 +253,10 @@
 /* 面板标题：字重收一档，靠字号与颜色建立层级，不靠加粗 */
 .panelTitle {
   margin: 0;
-  font-size: 27px;
-  font-weight: 600;
-  letter-spacing: -0.022em;
-  line-height: 1.2;
+  font-size: 22px;
+  font-weight: 650;
+  letter-spacing: -0.024em;
+  line-height: 1.25;
 }
 
 .subtitle,
@@ -279,6 +282,7 @@
   border: 1px solid var(--border);
   border-radius: var(--radius-card);
   background: var(--surface);
+  box-shadow: var(--shadow-card);
 }
 
 .planTag {
@@ -363,7 +367,7 @@
   height: 5px;
   overflow: hidden;
   border-radius: 999px;
-  background: var(--border);
+  background: var(--track-bg);
 }
 
 .relayBarFill {
@@ -371,6 +375,7 @@
   height: 100%;
   border-radius: inherit;
   background: var(--accent-strong);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.22);
   transition: width 400ms ease-out;
 }
 
@@ -614,14 +619,14 @@
 }
 
 .attentionToggle[data-active] {
-  border-color: var(--border-strong);
-  color: var(--text);
-  background: var(--border-strong);
+  border-color: color-mix(in srgb, var(--warning) 36%, var(--border));
+  color: var(--warning);
+  background: var(--warning-soft);
 }
 
 .attentionToggle[data-active]:hover {
-  background: var(--border-strong);
-  filter: brightness(1.08);
+  border-color: color-mix(in srgb, var(--warning) 50%, var(--border));
+  background: var(--warning-soft);
 }
 
 /* 有待处理账户时的数量徽标：实心琥珀底 + 与主题相反的深/浅字；为 0 时不渲染。 */
@@ -837,6 +842,12 @@
   border: 1px solid var(--border);
   border-radius: var(--radius-card);
   background: var(--surface);
+  box-shadow: var(--shadow-card);
+  transition: border-color 160ms ease-out, box-shadow 160ms ease-out;
+}
+
+.accountCard:hover {
+  border-color: var(--border-strong);
 }
 
 /* 右侧工具与两行标题垂直居中，和订阅额度的折叠行一致 */
@@ -937,11 +948,17 @@
   border: 1px solid var(--border);
   border-radius: var(--radius-card);
   background: var(--surface);
+  box-shadow: var(--shadow-card);
 }
 
 /* 收起与展开态同一套内边距，数值与中转站卡一致：18/20/20 */
 .quotaAccount {
   padding: 18px 20px 20px;
+  transition: background-color 150ms ease-out;
+}
+
+.quotaAccount:has(.quotaAccountToggle:hover) {
+  background: var(--hover);
 }
 
 .quotaAccount + .quotaAccount {
@@ -1299,7 +1316,7 @@
   height: 6px;
   overflow: hidden;
   border-radius: 999px;
-  background: var(--border);
+  background: var(--track-bg);
 }
 
 .quotaBarFill {
@@ -1307,6 +1324,7 @@
   height: 100%;
   border-radius: inherit;
   background: var(--accent-strong);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.22);
 }
 
 .quotaBarRow[data-level='warning'] .quotaBarFill {
@@ -1513,15 +1531,17 @@
   bottom: 24px;
   z-index: 60;
   margin: 0;
-  padding: 9px 14px;
-  border: 1px solid var(--border);
+  padding: 9px 15px;
+  border: 1px solid color-mix(in srgb, var(--danger) 24%, var(--border));
   border-radius: var(--radius-pill);
   background: var(--danger-soft);
   color: var(--danger);
   font-size: 12.5px;
   font-weight: 600;
   line-height: 1.5;
-  box-shadow: 0 6px 20px rgb(0 0 0 / 12%);
+  box-shadow: var(--shadow-toast);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
   transform: translateX(-50%);
   animation: toastIn 180ms ease-out both;
   pointer-events: none;
@@ -1529,6 +1549,7 @@
 
 /* 成功反馈沿用同一形态，只换颜色 */
 .toastSuccess {
+  border-color: color-mix(in srgb, var(--ok) 24%, var(--border));
   background: var(--ok-soft);
   color: var(--ok);
 }
@@ -1549,8 +1570,14 @@
   display: block;
   height: 11px;
   border-radius: 6px;
-  background: var(--sunken);
-  animation: pulse 1.3s ease-in-out infinite;
+  background: linear-gradient(
+    90deg,
+    var(--sunken) 25%,
+    var(--hover) 50%,
+    var(--sunken) 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.5s ease-in-out infinite;
 }
 
 .skelLabel {
@@ -1573,10 +1600,18 @@
   height: 10px;
 }
 
-@keyframes pulse {
-  50% {
-    opacity: 0.45;
+@keyframes shimmer {
+  0% {
+    background-position: 200% 0;
   }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+/* 设置页收窄阅读宽度，避免文字说明与右侧开关相距过远 */
+.settingsSection {
+  max-width: 680px;
 }
 
 /* 分组（尚未接入 / 设置）：组标题 + 一张分组卡，行内用发丝线分隔 */
@@ -1767,7 +1802,7 @@
   );
   border-radius: 7px;
   background: var(--accent-strong);
-  box-shadow: 0 1px 2px rgb(15 20 28 / 0.18);
+  box-shadow: var(--shadow-thumb);
   pointer-events: none;
   transform: translateX(calc(var(--pill-index) * (100% + 2px)));
   transition: transform 280ms cubic-bezier(0.16, 1, 0.3, 1);
@@ -1975,11 +2010,13 @@
   border-radius: var(--radius-control);
   color: var(--accent-text);
   background: var(--accent-strong);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.18), var(--shadow-control);
   font-size: 12.5px;
   font-weight: 600;
   cursor: pointer;
   white-space: nowrap;
-  transition: background-color 150ms ease-out, transform 100ms ease-out;
+  transition: background-color 150ms ease-out, box-shadow 150ms ease-out,
+    transform 100ms ease-out;
 }
 
 .button:hover:not(:disabled),
@@ -1995,6 +2032,7 @@
   border-color: var(--border);
   color: var(--text);
   background: var(--surface);
+  box-shadow: var(--shadow-control);
 }
 
 .buttonGhost:hover:not(:disabled) {
@@ -2092,11 +2130,13 @@
   border: 1px solid var(--border);
   border-radius: var(--radius-card);
   background: var(--surface);
+  box-shadow: var(--shadow-card);
   transition: border-color 160ms ease-out, box-shadow 160ms ease-out;
 }
 
 .accountTile:hover {
   border-color: var(--border-strong);
+  box-shadow: var(--shadow-card-hover);
 }
 
 .accountIdentityCell {
@@ -2679,7 +2719,9 @@
   display: grid;
   place-items: center;
   padding: 24px;
-  background: rgb(0 0 0 / 34%);
+  background: rgb(0 0 0 / 32%);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
 }
 
 .dialog {
@@ -2695,7 +2737,7 @@
   border: 1px solid var(--border);
   border-radius: var(--radius-card);
   background: var(--surface);
-  box-shadow: 0 18px 60px rgb(0 0 0 / 28%);
+  box-shadow: var(--shadow-dialog);
 }
 
 /* 弹窗容器由脚本聚焦以承接 Esc/Tab 与读屏标题；焦点环只给内部控件。 */
